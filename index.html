@@ -1,0 +1,994 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>RABAB AL AMAN | IT Professional Portfolio</title>
+
+<meta name="description" content="Professional portfolio showcasing IT education, work experience, technical skills, software development projects and professional training.">
+
+<style>
+/* =========================
+   GENERAL SETTINGS
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #ffffff;
+    color: #1e293b;
+    line-height: 1.7;
+}
+
+:root {
+    --primary: #2563eb;
+    --dark: #172033;
+    --gray: #64748b;
+    --light: #f8fafc;
+    --border: #e2e8f0;
+}
+
+.container {
+    width: 90%;
+    max-width: 1100px;
+    margin: auto;
+}
+
+/* =========================
+   NAVIGATION
+========================= */
+
+nav {
+    position: sticky;
+    top: 0;
+    background: rgba(255,255,255,0.96);
+    border-bottom: 1px solid var(--border);
+    z-index: 100;
+}
+
+.nav-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 0;
+}
+
+.logo {
+    font-size: 21px;
+    font-weight: bold;
+    color: var(--dark);
+}
+
+.nav-links {
+    display: flex;
+    gap: 22px;
+    flex-wrap: wrap;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--gray);
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    color: var(--primary);
+}
+
+/* =========================
+   HERO SECTION
+========================= */
+
+.hero {
+    padding: 110px 0 100px;
+    background: linear-gradient(180deg, #f8fafc, #ffffff);
+}
+
+.hero-label {
+    color: var(--primary);
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+.hero h1 {
+    font-size: clamp(38px, 6vw, 64px);
+    line-height: 1.15;
+    margin: 20px 0;
+    color: var(--dark);
+}
+
+.hero h1 span {
+    color: var(--primary);
+}
+
+.hero p {
+    max-width: 700px;
+    color: var(--gray);
+    font-size: 17px;
+}
+
+.buttons {
+    margin-top: 30px;
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.btn {
+    display: inline-block;
+    padding: 12px 23px;
+    border-radius: 7px;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.btn-primary {
+    background: var(--primary);
+    color: white;
+}
+
+.btn-primary:hover {
+    background: #1d4ed8;
+}
+
+.btn-outline {
+    border: 1px solid var(--border);
+    color: var(--dark);
+}
+
+.btn-outline:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+}
+
+/* =========================
+   SECTIONS
+========================= */
+
+section {
+    padding: 75px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.section-label {
+    color: var(--primary);
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.section-title {
+    font-size: 32px;
+    color: var(--dark);
+    margin: 8px 0 35px;
+}
+
+.section-description {
+    color: var(--gray);
+    max-width: 750px;
+    margin-bottom: 30px;
+}
+
+/* =========================
+   ABOUT
+========================= */
+
+.about-text {
+    font-size: 16px;
+    color: var(--gray);
+    max-width: 900px;
+}
+
+/* =========================
+   EXPERIENCE & EDUCATION
+========================= */
+
+.timeline {
+    border-left: 2px solid var(--border);
+    padding-left: 25px;
+    margin-left: 5px;
+}
+
+.timeline-item {
+    position: relative;
+    margin-bottom: 35px;
+}
+
+.timeline-item::before {
+    content: "";
+    position: absolute;
+    left: -33px;
+    top: 8px;
+    width: 13px;
+    height: 13px;
+    background: var(--primary);
+    border-radius: 50%;
+}
+
+.timeline-item h3 {
+    font-size: 18px;
+    color: var(--dark);
+}
+
+.timeline-item .date {
+    color: var(--primary);
+    font-size: 13px;
+    font-weight: bold;
+    margin: 5px 0;
+}
+
+.timeline-item p {
+    color: var(--gray);
+    font-size: 15px;
+}
+
+/* =========================
+   SKILLS
+========================= */
+
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 20px;
+}
+
+.skill-card {
+    border: 1px solid var(--border);
+    padding: 24px;
+    border-radius: 10px;
+    background: white;
+    transition: 0.3s;
+}
+
+.skill-card:hover {
+    border-color: var(--primary);
+    transform: translateY(-3px);
+}
+
+.skill-card h3 {
+    margin-bottom: 15px;
+    font-size: 17px;
+    color: var(--dark);
+}
+
+.skill-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.skill-tags span {
+    background: #eff6ff;
+    color: #1d4ed8;
+    padding: 6px 11px;
+    border-radius: 5px;
+    font-size: 12px;
+}
+
+/* =========================
+   PROJECTS
+========================= */
+
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+    gap: 22px;
+}
+
+.project-card {
+    border: 1px solid var(--border);
+    padding: 25px;
+    border-radius: 10px;
+    transition: 0.3s;
+    background: #fff;
+}
+
+.project-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--primary);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+}
+
+.project-number {
+    color: var(--primary);
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.project-card h3 {
+    margin: 12px 0;
+    color: var(--dark);
+    font-size: 19px;
+}
+
+.project-card p {
+    color: var(--gray);
+    font-size: 14px;
+}
+
+.project-date {
+    display: block;
+    margin-top: 15px;
+    color: var(--primary);
+    font-size: 12px;
+    font-weight: bold;
+}
+
+/* =========================
+   COURSES
+========================= */
+
+.courses-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 15px;
+}
+
+.course {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 18px;
+}
+
+.course h3 {
+    font-size: 15px;
+    color: var(--dark);
+}
+
+.course p {
+    font-size: 13px;
+    color: var(--gray);
+    margin-top: 5px;
+}
+
+/* =========================
+   LANGUAGES
+========================= */
+
+.language-box {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.language {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 15px 25px;
+    min-width: 130px;
+}
+
+.language strong {
+    display: block;
+    color: var(--dark);
+}
+
+.language span {
+    color: var(--gray);
+    font-size: 13px;
+}
+
+/* =========================
+   CONTACT
+========================= */
+
+.contact-box {
+    background: var(--light);
+    border: 1px solid var(--border);
+    padding: 45px;
+    border-radius: 12px;
+    text-align: center;
+}
+
+.contact-box h2 {
+    font-size: 30px;
+    color: var(--dark);
+    margin-bottom: 10px;
+}
+
+.contact-box p {
+    color: var(--gray);
+    margin-bottom: 20px;
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+footer {
+    padding: 25px 0;
+    text-align: center;
+    color: var(--gray);
+    font-size: 13px;
+}
+
+/* =========================
+   MOBILE RESPONSIVE
+========================= */
+
+@media (max-width: 700px) {
+
+    .nav-content {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .nav-links {
+        justify-content: center;
+        gap: 12px;
+    }
+
+    .nav-links a {
+        font-size: 12px;
+    }
+
+    .hero {
+        padding: 70px 0;
+    }
+
+    section {
+        padding: 55px 0;
+    }
+
+    .section-title {
+        font-size: 26px;
+    }
+
+    .contact-box {
+        padding: 25px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+
+<nav>
+<div class="container nav-content">
+
+    <div class="logo">RABAB AL AMAN.</div>
+
+    <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#experience">Experience</a>
+        <a href="#education">Education</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#courses">Courses</a>
+        <a href="#contact">Contact</a>
+    </div>
+
+</div>
+</nav>
+
+
+<!-- HERO -->
+
+<header class="hero">
+<div class="container">
+
+    <div class="hero-label">
+        IT PROFESSIONAL | SOFTWARE DEVELOPMENT
+    </div>
+
+    <h1>
+        Hello, I'm <span>Rabab Al Aman</span>.
+        <br>
+        Welcome to My Portfolio.
+    </h1>
+
+    <p>
+        An Information Technology graduate with experience
+        in administration, education, technical training,
+        and software development. Passionate about technology,
+        problem-solving, and continuous learning.
+    </p>
+
+    <div class="buttons">
+        <a href="#projects" class="btn btn-primary">
+            Explore My Projects
+        </a>
+
+        <a href="#contact" class="btn btn-outline">
+            Contact Me
+        </a>
+    </div>
+
+</div>
+</header>
+
+
+<!-- ABOUT -->
+
+<section id="about">
+<div class="container">
+
+    <div class="section-label">Introduction</div>
+    <h2 class="section-title">About Me</h2>
+
+    <p class="about-text">
+        A dedicated and highly motivated graduate with a
+        Bachelor's degree in Information Technology and Computing.
+        Equipped with an understanding of IT concepts,
+        programming languages, software development, and
+        emerging technologies.
+
+        <br><br>
+
+        Highly adaptable, with strong self-learning,
+        time-management, communication, and teamwork skills.
+        Experienced in administrative coordination, educational
+        environments, and technical training.
+
+        <br><br>
+
+        Interested in opportunities within the IT industry,
+        software development, technical support, and the
+        private and education sectors.
+    </p>
+
+</div>
+</section>
+
+
+<!-- EXPERIENCE -->
+
+<section id="experience">
+<div class="container">
+
+    <div class="section-label">Career Background</div>
+    <h2 class="section-title">Relevant Experience</h2>
+
+    <div class="timeline">
+
+        <div class="timeline-item">
+
+            <h3>Human Resources Coordinator</h3>
+
+            <div class="date">
+                August 2024 – September 2024
+            </div>
+
+            <p>
+                Khazal Industries Factory, Saudi Arabia
+                <br>
+                Worked with government platforms to renew and
+                update licenses. Organized employee files and
+                records, monitored attendance, leaves, and
+                salaries, and ensured employee information
+                remained accurate and up to date.
+            </p>
+
+        </div>
+
+
+        <div class="timeline-item">
+
+            <h3>Teacher – Rand International School</h3>
+
+            <div class="date">
+                2022 – 2023
+            </div>
+
+            <p>
+                Saihat, Saudi Arabia
+                <br>
+                Worked as an assistant teacher and subject
+                teacher for first and second grades.
+                Used internet research and technology to
+                prepare lessons. Participated in workshops
+                and collaborative weekly discussions.
+            </p>
+
+        </div>
+
+
+        <div class="timeline-item">
+
+            <h3>CyberPro – Cybersecurity Training</h3>
+
+            <div class="date">
+                2019
+            </div>
+
+            <p>
+                National Cybersecurity Authority (NCA),
+                Dammam, Saudi Arabia.
+                <br>
+                Beginner-level training focused on
+                Networking and Operating System fundamentals,
+                along with Cybersecurity fundamentals.
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+</section>
+
+
+<!-- EDUCATION -->
+
+<section id="education">
+<div class="container">
+
+    <div class="section-label">Academic Background</div>
+    <h2 class="section-title">Education & Training</h2>
+
+    <div class="timeline">
+
+        <div class="timeline-item">
+
+            <h3>
+                Software Development Using Python Bootcamp
+            </h3>
+
+            <div class="date">
+                February 2025 – May 2025
+            </div>
+
+            <p>
+                SDA and General Assembly – Remote
+                <br>
+                Completed a 500+ hour full-stack software
+                engineering program focused on product
+                development fundamentals, object-oriented
+                programming, MVC frameworks, data modeling,
+                and team collaboration strategies.
+            </p>
+
+        </div>
+
+
+        <div class="timeline-item">
+
+            <h3>
+                Bachelor of Information Technology and Computing
+            </h3>
+
+            <div class="date">
+                2019
+            </div>
+
+            <p>
+                Arab Open University (AOU)
+            </p>
+
+        </div>
+
+
+        <div class="timeline-item">
+
+            <h3>
+                Graphic Design and Motion Graphics Training
+            </h3>
+
+            <div class="date">
+                2019
+            </div>
+
+            <p>
+                Qtoof Academy – Remote
+                <br>
+                One-month training focused on infographic
+                and motion graphics fundamentals.
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+</section>
+
+
+<!-- SKILLS -->
+
+<section id="skills">
+<div class="container">
+
+    <div class="section-label">What I Know</div>
+    <h2 class="section-title">Technical Skills</h2>
+
+    <div class="skills-grid">
+
+        <div class="skill-card">
+
+            <h3>Programming & Development</h3>
+
+            <div class="skill-tags">
+                <span>Python</span>
+                <span>JavaScript</span>
+                <span>Java</span>
+                <span>HTML</span>
+                <span>CSS</span>
+                <span>React.js</span>
+                <span>Django REST Framework</span>
+            </div>
+
+        </div>
+
+
+        <div class="skill-card">
+
+            <h3>IT & Productivity</h3>
+
+            <div class="skill-tags">
+                <span>Google Drive</span>
+                <span>Microsoft Word</span>
+                <span>Excel</span>
+                <span>PowerPoint</span>
+                <span>Outlook</span>
+                <span>Tableau</span>
+            </div>
+
+        </div>
+
+
+        <div class="skill-card">
+
+            <h3>Digital Government Platforms</h3>
+
+            <div class="skill-tags">
+                <span>Absher</span>
+                <span>Najiz</span>
+                <span>Qiwa</span>
+            </div>
+
+        </div>
+
+
+        <div class="skill-card">
+
+            <h3>Professional Skills</h3>
+
+            <div class="skill-tags">
+                <span>Time Management</span>
+                <span>Self-Learning</span>
+                <span>Adaptability</span>
+                <span>Teamwork</span>
+                <span>Responsibility</span>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+</section>
+
+
+<!-- PROJECTS -->
+
+<section id="projects">
+<div class="container">
+
+    <div class="section-label">My Work</div>
+    <h2 class="section-title">Technical Projects</h2>
+
+    <p class="section-description">
+        A selection of academic and practical projects
+        demonstrating my software development experience
+        and technical knowledge.
+    </p>
+
+    <div class="projects-grid">
+
+
+        <div class="project-card">
+
+            <div class="project-number">PROJECT 01</div>
+
+            <h3>Banking System – Python</h3>
+
+            <p>
+                Developed a banking software system for an
+                ACME Bank concept to manage cashier transactions.
+                Built using Python and Django concepts,
+                including classes, methods, file handling,
+                exception handling, and a Test-Driven
+                Development (TDD) approach.
+            </p>
+
+            <span class="project-date">February 2025</span>
+
+        </div>
+
+
+        <div class="project-card">
+
+            <div class="project-number">PROJECT 02</div>
+
+            <h3>LibroManager – Python & JavaScript</h3>
+
+            <p>
+                Developed a web-based application for
+                managing users' books digitally.
+                Built using Django and React, with Python
+                and JavaScript, and an online database
+                for data storage.
+            </p>
+
+            <span class="project-date">May 2025</span>
+
+        </div>
+
+
+        <div class="project-card">
+
+            <div class="project-number">PROJECT 03</div>
+
+            <h3>Chatbot Assistant</h3>
+
+            <p>
+                Developed a chatbot to help students
+                create study plans and select appropriate
+                courses based on their learning needs.
+            </p>
+
+            <span class="project-date">2022</span>
+
+        </div>
+
+
+        <div class="project-card">
+
+            <div class="project-number">PROJECT 04</div>
+
+            <h3>Android Application – Java</h3>
+
+            <p>
+                Developed an Android application that
+                helps users find service providers for
+                different services, including carpentry,
+                plumbing, farming, and other services.
+            </p>
+
+            <span class="project-date">2019</span>
+
+        </div>
+
+
+    </div>
+
+</div>
+</section>
+
+
+<!-- COURSES -->
+
+<section id="courses">
+<div class="container">
+
+    <div class="section-label">Continuous Learning</div>
+    <h2 class="section-title">Courses & Professional Training</h2>
+
+    <div class="courses-list">
+
+        <div class="course">
+            <h3>Excel Program</h3>
+            <p>Doroob & Human Resources Development Fund (HRDF) – 2025</p>
+        </div>
+
+        <div class="course">
+            <h3>Outlook Program</h3>
+            <p>Doroob & Human Resources Development Fund (HRDF) – 2025</p>
+        </div>
+
+        <div class="course">
+            <h3>IT in the Workplace – Master Microsoft Office</h3>
+            <p>Doroob & HRDF – 2019</p>
+        </div>
+
+        <div class="course">
+            <h3>Cyber Security</h3>
+            <p>Doroob & HRDF – 2019</p>
+        </div>
+
+        <div class="course">
+            <h3>Android Application Programming Workshop</h3>
+            <p>Qtoof Academy – 2019</p>
+        </div>
+
+    </div>
+
+</div>
+</section>
+
+
+<!-- LANGUAGES -->
+
+<section id="languages">
+<div class="container">
+
+    <div class="section-label">Communication</div>
+    <h2 class="section-title">Languages</h2>
+
+    <div class="language-box">
+
+        <div class="language">
+            <strong>Arabic</strong>
+            <span>Language</span>
+        </div>
+
+        <div class="language">
+            <strong>English</strong>
+            <span>Language</span>
+        </div>
+
+    </div>
+
+</div>
+</section>
+
+
+<!-- CONTACT -->
+
+<section id="contact">
+<div class="container">
+
+    <div class="contact-box">
+
+        <h2>Let's Connect!</h2>
+
+        <p>
+            I'm always interested in learning,
+            professional growth, and new opportunities.
+            Feel free to get in touch.
+        </p>
+
+        <div class="buttons" style="justify-content:center;">
+
+            <a class="btn btn-primary"
+               href="mailto:rabab.m.alaman@gmail.com">
+                Email Me
+            </a>
+
+            <a class="btn btn-outline"
+               href="www.linkedin.com/in/rabab-al-aman-475857288"
+               target="_blank">
+                LinkedIn
+            </a>
+
+            <a class="btn btn-outline"
+               href="https://github.com/Rabab28"
+               target="_blank">
+                GitHub
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+</section>
+
+
+<!-- FOOTER -->
+
+<footer>
+<div class="container">
+    © 2026 RABAB AL AMAN. All Rights Reserved.
+    <br>
+    Designed with simplicity and professionalism.
+</div>
+</footer>
+
+</body>
+</html>
